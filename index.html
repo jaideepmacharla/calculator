@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: radial-gradient(circle, #2e7d32 0%, #1b5e20 100%);
+    }
+
+    /* Football Container */
+    .football {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      /* Classic pentagon soccer ball pattern in the background */
+      background-image: 
+        radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,0.18) 100%),
+        conic-gradient(from 0deg at 50% 50%, #1a1a1a 0deg 36deg, transparent 36deg 72deg, #1a1a1a 72deg 108deg, transparent 108deg 144deg, #1a1a1a 144deg 180deg, transparent 180deg 216deg, #1a1a1a 216deg 252deg, transparent 252deg 288deg, #1a1a1a 288deg 324deg, transparent 324deg 360deg);
+      background-size: 100% 100%, 160px 160px;
+      background-position: center, center;
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.5),
+        inset -15px -15px 30px rgba(0, 0, 0, 0.35),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 55px;
+      overflow: hidden;
+      border: 4px solid #111;
+    }
+
+    /* LCD Display */
+    .display {
+      width: 82%;
+      height: 55px;
+      background: #1c241d;
+      color: #a8ff60;
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-align: right;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 3px solid #333;
+      margin-bottom: 14px;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    /* Keypad Grid */
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 92%;
+    }
+
+    button {
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #222;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    button:active {
+      transform: scale(0.92);
+    }
+
+    /* Number Buttons (White Panels) */
+    .num {
+      background: #f8f9fa;
+      color: #111;
+    }
+    .num:hover {
+      background: #e2e6ea;
+    }
+
+    /* Operator Buttons (Black Panels) */
+    .op {
+      background: #1a1a1a;
+      color: #ffffff;
+    }
+    .op:hover {
+      background: #333333;
+    }
+
+    /* Clear & Equals Highlights */
+    .clear {
+      background: #d32f2f;
+      color: #fff;
+    }
+    .clear:hover {
+      background: #b71c1c;
+    }
+
+    .equals {
+      background: #2e7d32;
+      color: #fff;
+    }
+    .equals:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="football">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="op" onclick="appendValue('/')">÷</button>
+      <button class="op" onclick="appendValue('*')">×</button>
+      <button class="op" onclick="deleteLast()">⌫</button>
+
+      <button class="num" onclick="appendValue('7')">7</button>
+      <button class="num" onclick="appendValue('8')">8</button>
+      <button class="num" onclick="appendValue('9')">9</button>
+      <button class="op" onclick="appendValue('-')">−</button>
+
+      <button class="num" onclick="appendValue('4')">4</button>
+      <button class="num" onclick="appendValue('5')">5</button>
+      <button class="num" onclick="appendValue('6')">6</button>
+      <button class="op" onclick="appendValue('+')">+</button>
+
+      <button class="num" onclick="appendValue('1')">1</button>
+      <button class="num" onclick="appendValue('2')">2</button>
+      <button class="num" onclick="appendValue('3')">3</button>
+      <button class="equals" onclick="calculate()">=</button>
+
+      <button class="num" style="grid-column: span 2; border-radius: 22px;" onclick="appendValue('0')">0</button>
+      <button class="num" onclick="appendValue('.')">.</button>
+      <button class="op" onclick="appendValue('%')">%</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    let currentInput = '';
+
+    function updateDisplay() {
+      display.textContent = currentInput || '0';
+    }
+
+    function appendValue(val) {
+      if (currentInput === 'Error') currentInput = '';
+      // Prevent multiple consecutive operators
+      const operators = ['+', '-', '*', '/', '%'];
+      const lastChar = currentInput.slice(-1);
+      if (operators.includes(val) && operators.includes(lastChar)) {
+        currentInput = currentInput.slice(0, -1) + val;
+      } else {
+        currentInput += val;
+      }
+      updateDisplay();
+    }
+
+    function clearDisplay() {
+      currentInput = '';
+      updateDisplay();
+    }
+
+    function deleteLast() {
+      if (currentInput === 'Error') {
+        currentInput = '';
+      } else {
+        currentInput = currentInput.slice(0, -1);
+      }
+      updateDisplay();
+    }
+
+    function calculate() {
+      try {
+        if (!currentInput) return;
+        // Safely evaluate basic arithmetic
+        const result = Function('"use strict";return (' + currentInput + ')')();
+        currentInput = Number.isFinite(result) ? String(Math.round(result * 100000) / 100000) : 'Error';
+      } catch {
+        currentInput = 'Error';
+      }
+      updateDisplay();
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      if ((e.key >= '0' && e.key <= '9') || ['+', '-', '*', '/', '.', '%'].includes(e.key)) {
+        appendValue(e.key);
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        calculate();
+      } else if (e.key === 'Backspace') {
+        deleteLast();
+      } else if (e.key === 'Escape' || e.key.toLowerCase() === 'c') {
+        clearDisplay();
+      }
+    });
+  </script>
+
+</body>
+</html>
