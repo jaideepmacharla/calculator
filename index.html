@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Football Calculator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classic Calculator</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
@@ -17,172 +16,209 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      background: radial-gradient(circle, #2e7d32 0%, #1b5e20 100%);
+      background-color: #2b2d42;
+      font-family: 'Courier New', Courier, monospace;
     }
 
-    /* Football Container */
-    .football {
-      position: relative;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      background-color: #ffffff;
-      /* Classic pentagon soccer ball pattern in the background */
-      background-image: 
-        radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,0.18) 100%),
-        conic-gradient(from 0deg at 50% 50%, #1a1a1a 0deg 36deg, transparent 36deg 72deg, #1a1a1a 72deg 108deg, transparent 108deg 144deg, #1a1a1a 144deg 180deg, transparent 180deg 216deg, #1a1a1a 216deg 252deg, transparent 252deg 288deg, #1a1a1a 288deg 324deg, transparent 324deg 360deg);
-      background-size: 100% 100%, 160px 160px;
-      background-position: center, center;
-      box-shadow: 
-        0 20px 40px rgba(0, 0, 0, 0.5),
-        inset -15px -15px 30px rgba(0, 0, 0, 0.35),
-        inset 10px 10px 20px rgba(255, 255, 255, 0.8);
+    .calculator {
+      background-color: #4a4e69;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.2);
+      width: 320px;
+      border: 3px solid #22223b;
+    }
+
+    .brand {
+      color: #c9ada7;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 55px;
-      overflow: hidden;
-      border: 4px solid #111;
+      justify-content: space-between;
     }
 
-    /* LCD Display */
+    .solar-panel {
+      width: 70px;
+      height: 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        #3d2c2e,
+        #3d2c2e 16px,
+        #1a1415 17px,
+        #1a1415 18px
+      );
+      border: 1px solid #22223b;
+      border-radius: 2px;
+    }
+
     .display {
-      width: 82%;
-      height: 55px;
-      background: #1c241d;
-      color: #a8ff60;
-      font-size: 1.8rem;
+      width: 100%;
+      height: 65px;
+      background-color: #a3b18a;
+      color: #1b261d;
+      font-size: 32px;
       font-weight: bold;
       text-align: right;
-      padding: 10px 15px;
-      border-radius: 12px;
-      border: 3px solid #333;
-      margin-bottom: 14px;
-      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8);
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border: 4px solid #343a40;
+      border-radius: 6px;
+      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.35);
       overflow: hidden;
       white-space: nowrap;
     }
 
-    /* Keypad Grid */
     .buttons {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      width: 92%;
+      gap: 12px;
     }
 
     button {
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid #222;
-      font-size: 1.1rem;
+      height: 52px;
+      font-size: 20px;
       font-weight: bold;
+      font-family: Arial, sans-serif;
+      border: none;
+      border-radius: 8px;
+      background-color: #f2e9e4;
+      color: #22223b;
       cursor: pointer;
-      transition: transform 0.1s ease, background-color 0.15s ease;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 0 #9a8c98;
+      transition: transform 0.05s, box-shadow 0.05s;
     }
 
     button:active {
-      transform: scale(0.92);
+      transform: translateY(4px);
+      box-shadow: 0 0 0 #9a8c98;
     }
 
-    /* Number Buttons (White Panels) */
-    .num {
-      background: #f8f9fa;
-      color: #111;
-    }
-    .num:hover {
-      background: #e2e6ea;
+    .operator {
+      background-color: #c9ada7;
+      box-shadow: 0 4px 0 #7f6a66;
     }
 
-    /* Operator Buttons (Black Panels) */
-    .op {
-      background: #1a1a1a;
-      color: #ffffff;
-    }
-    .op:hover {
-      background: #333333;
+    .operator:active {
+      box-shadow: 0 0 0 #7f6a66;
     }
 
-    /* Clear & Equals Highlights */
     .clear {
-      background: #d32f2f;
-      color: #fff;
+      background-color: #d9534f;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #962d2a;
     }
-    .clear:hover {
-      background: #b71c1c;
+
+    .clear:active {
+      box-shadow: 0 0 0 #962d2a;
     }
 
     .equals {
-      background: #2e7d32;
-      color: #fff;
+      background-color: #e07a5f;
+      color: #ffffff;
+      grid-column: span 2;
+      box-shadow: 0 4px 0 #9c4a34;
     }
-    .equals:hover {
-      background: #1b5e20;
+
+    .equals:active {
+      box-shadow: 0 0 0 #9c4a34;
     }
   </style>
 </head>
 <body>
 
-  <div class="football">
+  <div class="calculator">
+    <div class="brand">
+      <span>CALC-80</span>
+      <div class="solar-panel"></div>
+    </div>
     <div class="display" id="display">0</div>
     <div class="buttons">
       <button class="clear" onclick="clearDisplay()">C</button>
-      <button class="op" onclick="appendValue('/')">÷</button>
-      <button class="op" onclick="appendValue('*')">×</button>
-      <button class="op" onclick="deleteLast()">⌫</button>
+      <button class="operator" onclick="deleteLast()">DEL</button>
+      <button class="operator" onclick="appendOperator('%')">%</button>
+      <button class="operator" onclick="appendOperator('/')">÷</button>
 
-      <button class="num" onclick="appendValue('7')">7</button>
-      <button class="num" onclick="appendValue('8')">8</button>
-      <button class="num" onclick="appendValue('9')">9</button>
-      <button class="op" onclick="appendValue('-')">−</button>
+      <button onclick="appendNumber('7')">7</button>
+      <button onclick="appendNumber('8')">8</button>
+      <button onclick="appendNumber('9')">9</button>
+      <button class="operator" onclick="appendOperator('*')">×</button>
 
-      <button class="num" onclick="appendValue('4')">4</button>
-      <button class="num" onclick="appendValue('5')">5</button>
-      <button class="num" onclick="appendValue('6')">6</button>
-      <button class="op" onclick="appendValue('+')">+</button>
+      <button onclick="appendNumber('4')">4</button>
+      <button onclick="appendNumber('5')">5</button>
+      <button onclick="appendNumber('6')">6</button>
+      <button class="operator" onclick="appendOperator('-')">−</button>
 
-      <button class="num" onclick="appendValue('1')">1</button>
-      <button class="num" onclick="appendValue('2')">2</button>
-      <button class="num" onclick="appendValue('3')">3</button>
+      <button onclick="appendNumber('1')">1</button>
+      <button onclick="appendNumber('2')">2</button>
+      <button onclick="appendNumber('3')">3</button>
+      <button class="operator" onclick="appendOperator('+')">+</button>
+
+      <button onclick="appendNumber('0')">0</button>
+      <button onclick="appendDecimal()">.</button>
       <button class="equals" onclick="calculate()">=</button>
-
-      <button class="num" style="grid-column: span 2; border-radius: 22px;" onclick="appendValue('0')">0</button>
-      <button class="num" onclick="appendValue('.')">.</button>
-      <button class="op" onclick="appendValue('%')">%</button>
     </div>
   </div>
 
   <script>
     const display = document.getElementById('display');
-    let currentInput = '';
+    let currentInput = '0';
+    let shouldResetScreen = false;
 
     function updateDisplay() {
-      display.textContent = currentInput || '0';
+      display.textContent = currentInput;
     }
 
-    function appendValue(val) {
-      if (currentInput === 'Error') currentInput = '';
-      // Prevent multiple consecutive operators
-      const operators = ['+', '-', '*', '/', '%'];
-      const lastChar = currentInput.slice(-1);
-      if (operators.includes(val) && operators.includes(lastChar)) {
-        currentInput = currentInput.slice(0, -1) + val;
+    function appendNumber(number) {
+      if (currentInput === '0' || shouldResetScreen) {
+        currentInput = number;
+        shouldResetScreen = false;
       } else {
-        currentInput += val;
+        if (currentInput.length < 12) {
+          currentInput += number;
+        }
+      }
+      updateDisplay();
+    }
+
+    function appendDecimal() {
+      if (shouldResetScreen) {
+        currentInput = '0.';
+        shouldResetScreen = false;
+        updateDisplay();
+        return;
+      }
+      const parts = currentInput.split(/[\+\-\*\/\%]/);
+      const lastPart = parts[parts.length - 1];
+      if (!lastPart.includes('.')) {
+        currentInput += '.';
+        updateDisplay();
+      }
+    }
+
+    function appendOperator(operator) {
+      shouldResetScreen = false;
+      const lastChar = currentInput.slice(-1);
+      if (['+', '-', '*', '/', '%'].includes(lastChar)) {
+        currentInput = currentInput.slice(0, -1) + operator;
+      } else {
+        currentInput += operator;
       }
       updateDisplay();
     }
 
     function clearDisplay() {
-      currentInput = '';
+      currentInput = '0';
+      shouldResetScreen = false;
       updateDisplay();
     }
 
     function deleteLast() {
-      if (currentInput === 'Error') {
-        currentInput = '';
+      if (shouldResetScreen || currentInput.length === 1 || currentInput === 'Error') {
+        currentInput = '0';
+        shouldResetScreen = false;
       } else {
         currentInput = currentInput.slice(0, -1);
       }
@@ -191,28 +227,31 @@
 
     function calculate() {
       try {
-        if (!currentInput) return;
-        // Safely evaluate basic arithmetic
-        const result = Function('"use strict";return (' + currentInput + ')')();
-        currentInput = Number.isFinite(result) ? String(Math.round(result * 100000) / 100000) : 'Error';
+        const sanitized = currentInput.replace(/[^0-9+\-*/%.]/g, '');
+        if (!sanitized) return;
+        let result = Function('"use strict";return (' + sanitized + ')')();
+        if (!isFinite(result) || isNaN(result)) {
+          currentInput = 'Error';
+        } else {
+          currentInput = String(Math.round(result * 100000000) / 100000000);
+        }
       } catch {
         currentInput = 'Error';
       }
+      shouldResetScreen = true;
       updateDisplay();
     }
 
-    // Keyboard support
     document.addEventListener('keydown', (e) => {
-      if ((e.key >= '0' && e.key <= '9') || ['+', '-', '*', '/', '.', '%'].includes(e.key)) {
-        appendValue(e.key);
-      } else if (e.key === 'Enter' || e.key === '=') {
+      if (e.key >= '0' && e.key <= '9') appendNumber(e.key);
+      if (e.key === '.') appendDecimal();
+      if (['+', '-', '*', '/', '%'].includes(e.key)) appendOperator(e.key);
+      if (e.key === 'Enter' || e.key === '=') {
         e.preventDefault();
         calculate();
-      } else if (e.key === 'Backspace') {
-        deleteLast();
-      } else if (e.key === 'Escape' || e.key.toLowerCase() === 'c') {
-        clearDisplay();
       }
+      if (e.key === 'Backspace') deleteLast();
+      if (e.key === 'Escape') clearDisplay();
     });
   </script>
 
